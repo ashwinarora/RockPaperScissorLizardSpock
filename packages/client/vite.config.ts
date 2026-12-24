@@ -22,6 +22,6 @@ export default defineConfig({
   plugins: [react(), noContact()],
   define: {
     __NO_CONTACT__: JSON.stringify(NO_CONTACT),
-    __PORTFOLIO_URL__: JSON.stringify(NO_CONTACT ? portfolioUrl.showcase : portfolioUrl.normal),
+    __PORTFOLIO_URL__: JSON.stringify(NO_CONTACT ? portfolioUrl.fiverr : portfolioUrl.normal),
   },
 });

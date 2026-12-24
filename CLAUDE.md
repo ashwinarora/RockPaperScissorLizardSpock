@@ -81,7 +81,7 @@ Single source of truth for the socket protocol. Both client and server import `C
 
 ## No-contact mode
 
-The same branch builds two deployments. `NO_CONTACT=true` in the environment is the no-contact one (`showcase.lizardpoisonspock.com`): a visitor has no way to contact the owner or find his contact details, and every link to one of his sites goes to that site's own `showcase.` deployment. Unset, or any other value, is the normal site and must behave exactly as before. README "No-contact mode" has the full description.
+The same branch builds two deployments. `NO_CONTACT=true` in the environment is the no-contact one (`fiverr.lizardpoisonspock.com`): a visitor has no way to contact the owner or find his contact details, and every link to one of his sites goes to that site's own `fiverr.` deployment. Unset, or any other value, is the normal site and must behave exactly as before. README "No-contact mode" has the full description.
 
 - The flag lives in one module per runtime: `packages/client/src/lib/noContact.ts` (`NO_CONTACT`, `PORTFOLIO_URL`; fixed at build time by the `define` in `packages/client/vite.config.ts`) and `packages/server/src/noContact.ts` (`NO_CONTACT`, `noIndex`; read from `process.env` at start). `NO_CONTACT` is the only variable; do not add a `VITE_` twin.
 - Both URLs of every link to one of the owner's sites are in `packages/client/site.config.ts`. `vite.config.ts` injects only the selected one. Nothing in `src/` imports `site.config.ts`.
